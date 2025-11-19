@@ -1,6 +1,6 @@
 # SEO Keyword & Meta Generator
 
-A Python-based tool that automatically generates SEO-optimized content including keywords, meta titles, meta descriptions, and H1 headers using OpenAI's API. Perfect for e-commerce product pages and content optimization.
+A Python-based tool that automatically generates SEO-optimized content including keywords, meta titles, meta descriptions, and H1 headers using OpenAI's API. Scales efficiently so can be used for just a few or +1000s of items. Perfect for e-commerce product pages and content optimization.
 
 ## Features
 
@@ -29,23 +29,48 @@ A Python-based tool that automatically generates SEO-optimized content including
 
 ### Step 2: Set Up the Project
 
-1. Download or clone this repository
-2. Open PowerShell and navigate to the project folder:
+#### Option A: Clone with Git (Recommended)
+
+1. Install Git from [git-scm.com](https://git-scm.com/downloads) if you haven't already
+2. Open PowerShell and navigate to where you want the project:
    ```powershell
-   cd "C:\path\to\SEO keywords"
+   cd "C:\path\to\your\projects"
+   ```
+3. Clone the repository:
+   ```powershell
+   git clone https://github.com/artificium-informatica/SEO-keywords.git
+   ```
+4. Navigate into the project folder:
+   ```powershell
+   cd SEO-keywords
    ```
 
-3. Create a virtual environment:
+#### Option B: Download ZIP
+
+1. Visit [https://github.com/artificium-informatica/SEO-keywords](https://github.com/artificium-informatica/SEO-keywords)
+2. Click the green "Code" button
+3. Select "Download ZIP"
+4. Extract the ZIP file to your desired location
+5. Open PowerShell and navigate to the extracted folder:
+   ```powershell
+   cd "C:\path\to\extracted\SEO-keywords"
+   ```
+
+#### Continue Setup
+
+After cloning or downloading, continue with:
+
+2. Create a virtual environment:
    ```powershell
    python -m venv .venv
    ```
 
-4. Activate the virtual environment:
+3. Activate the virtual environment:
    ```powershell
    .venv\Scripts\Activate.ps1
    ```
 
-5. Install required packages:
+4. Install required packages:
    ```powershell
    pip install -r requirements.txt
    ```
@@ -158,7 +183,9 @@ pylint generateseo.py
 
 ### Encoding issues in Excel
 - The tool uses UTF-8 with BOM specifically for Excel compatibility
-- If characters display incorrectly, try opening the file with Excel's "Get Data" feature
+- If characters display incorrectly it means that most likely Excel modified source csv file and used non UTF-8 encoding.
+- IMPORTANT! Before making modifications of any csv files in Excel make sure these files are encoded in UTF-8 with BOM! There are several methods to accomplish it. Ask ChatGPT and pick the method of your choice.
+
 
 ### "Command not found" errors
 - Make sure Python is added to your system PATH

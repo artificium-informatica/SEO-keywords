@@ -39,35 +39,22 @@ def main():
         writer.writerow(["keyword", "meta_title", "meta_description", "h1"])
 
     # Read input CSV and process each line
-    # Try different encodings to handle various file formats
-    encodings = ["utf-8", "utf-8-sig", "latin-1", "cp1252", "iso-8859-1"]
-    infile = None
-
-    for encoding in encodings:
-        try:
-            infile = open(INPUT_FILENAME, "r", encoding=encoding)
-            # Test if we can read the file
-            infile.read()
-            infile.seek(0)
-            print(f"Successfully opened {INPUT_FILENAME} with {encoding} encoding")
-            break
-        except (UnicodeDecodeError, UnicodeError):
-            if infile:
-                infile.close()
-            continue
-        except FileNotFoundError:
-            print(f"Error: {INPUT_FILENAME} not found")
-            return
-
-    if not infile:
-        print(f"Error: Could not decode {INPUT_FILENAME} with any supported encoding")
+    # Always use UTF-8 encoding for input files
+    try:
+        infile = open(INPUT_FILENAME, "r", encoding="utf-8")
+        print(f"Successfully opened {INPUT_FILENAME} with UTF-8 encoding")
+    except FileNotFoundError:
+        print(f"Error: {INPUT_FILENAME} not found")
+        return
+    except UnicodeDecodeError:
+        print(f"Error: {INPUT_FILENAME} is not UTF-8 encoded. Please save it as UTF-8.")
         return
 
     try:
         with infile:
             csv_reader = csv.reader(infile, delimiter=";")
 
-            with open(OUTPUT_FILENAME, "a", newline="", encoding="utf-8") as outfile:
+            with open(OUTPUT_FILENAME, "a", newline="", encoding="utf-8-sig") as outfile:
                 csv_writer = csv.writer(outfile, delimiter=";")
 
                 for row_num, row in enumerate(csv_reader, 1):
